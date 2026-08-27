@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "CineUP",
+  "version": "1.0.0",
+  "description": "Integra o Odysee na Kick. Assista ao vídeo ou live mais recente do canal sem sair da página, com suporte a modo Mini Cam.",
+  "permissions": [
+    "storage",
+    "declarativeNetRequest"
+  ],
+  "host_permissions": [
+    "https://*.kick.com/*",
+    "https://api.na-backend.odysee.com/*",
+    "https://api.odysee.live/*"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ruleset_1",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icon.png"
+  },
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.kick.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_end"
+    }
+  ]
+}

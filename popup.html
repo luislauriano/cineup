@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>cineUP Control Panel</title>
+  <link rel="stylesheet" href="popup.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="popup-container">
+    <header class="header">
+      <div class="logo-area">
+        <div class="logo-glow"></div>
+        <span class="logo-text">cine<span class="highlight">UP</span></span>
+      </div>
+      <label class="switch-container" title="Ativar/Desativar Extensão">
+        <input type="checkbox" id="extension-toggle" checked>
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <main class="main-content">
+      <div class="input-group">
+        <label for="kick-channel">Canal da Kick</label>
+        <div class="input-wrapper">
+          <span class="prefix">kick.com/</span>
+          <input type="text" id="kick-channel" placeholder="jeielup" value="jeielup">
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label for="odysee-channel">Canal do Odysee</label>
+        <div class="input-wrapper">
+          <span class="prefix">odysee.com/</span>
+          <input type="text" id="odysee-channel" placeholder="@jeielup:a" value="@jeielup:a">
+        </div>
+      </div>
+
+      <div class="card video-status-card">
+        <div class="card-glow"></div>
+        <div class="card-header">
+          <span class="dot pulse yellow" id="status-dot"></span>
+          <span class="card-title">Status Odysee</span>
+        </div>
+        <div class="card-body">
+          <div id="video-preview-container" class="loading">
+            <p id="video-title">Buscando último vídeo...</p>
+            <span class="video-date" id="video-date"></span>
+          </div>
+        </div>
+      </div>
+      
+      <button id="save-button" class="btn btn-primary">
+        <span>Salvar Configurações</span>
+      </button>
+    </main>
+
+    <footer class="footer">
+      <span>cineUP v1.0.0 — Feito por eltitolab :)</span>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
