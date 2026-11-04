@@ -1,7 +1,7 @@
 // Default configurations
 const DEFAULTS = {
   kickChannel: 'jeielup',
-  odyseeChannel: '@jeielup:a',
+  odyseeChannel: '@ojeielup',
   enabled: true
 };
 
@@ -19,7 +19,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   // Load settings
   chrome.storage.local.get(['kickChannel', 'odyseeChannel', 'enabled'], async (data) => {
     const kick = data.kickChannel || DEFAULTS.kickChannel;
-    const odysee = data.odyseeChannel || DEFAULTS.odyseeChannel;
+    const odysee = (data.odyseeChannel && data.odyseeChannel !== '@jeielup:a') ? data.odyseeChannel : DEFAULTS.odyseeChannel;
     const enabled = data.enabled !== undefined ? data.enabled : DEFAULTS.enabled;
 
     kickChannelInput.value = kick;

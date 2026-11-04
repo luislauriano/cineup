@@ -1,6 +1,6 @@
 let config = {
   kickChannel: 'jeielup',
-  odyseeChannel: '@jeielup:a',
+  odyseeChannel: '@ojeielup',
   enabled: true
 };
 
@@ -21,7 +21,7 @@ let toggleBtnEl = null;
 function loadSettings(callback) {
   chrome.storage.local.get(['kickChannel', 'odyseeChannel', 'enabled'], (data) => {
     config.kickChannel = (data.kickChannel || config.kickChannel).toLowerCase().trim();
-    config.odyseeChannel = (data.odyseeChannel || config.odyseeChannel).trim();
+    config.odyseeChannel = ((data.odyseeChannel && data.odyseeChannel !== '@jeielup:a') ? data.odyseeChannel : config.odyseeChannel).trim();
     config.enabled = data.enabled !== undefined ? data.enabled : config.enabled;
     if (callback) callback();
   });
