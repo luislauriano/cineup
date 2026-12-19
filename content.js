@@ -1,6 +1,10 @@
+// Canais fixos (não configuráveis pelo usuário)
+const KICK_CHANNEL = 'jeielup';
+const ODYSEE_CHANNEL = '@cineupinho:8a742019a0';
+
 let config = {
-  kickChannel: 'jeielup',
-  odyseeChannel: '@ojeielup',
+  kickChannel: KICK_CHANNEL,
+  odyseeChannel: ODYSEE_CHANNEL,
   enabled: true
 };
 
@@ -19,9 +23,9 @@ let toggleBtnEl = null;
 
 // Load settings from storage
 function loadSettings(callback) {
-  chrome.storage.local.get(['kickChannel', 'odyseeChannel', 'enabled'], (data) => {
-    config.kickChannel = (data.kickChannel || config.kickChannel).toLowerCase().trim();
-    config.odyseeChannel = ((data.odyseeChannel && data.odyseeChannel !== '@jeielup:a') ? data.odyseeChannel : config.odyseeChannel).trim();
+  chrome.storage.local.get(['enabled'], (data) => {
+    config.kickChannel = KICK_CHANNEL;
+    config.odyseeChannel = ODYSEE_CHANNEL;
     config.enabled = data.enabled !== undefined ? data.enabled : config.enabled;
     if (callback) callback();
   });
