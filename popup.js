@@ -1,6 +1,6 @@
 // Canais fixos (não configuráveis pelo usuário)
 const KICK_CHANNEL = 'jeielup';
-const ODYSEE_CHANNEL = '@cineupinho:8a742019a0';
+const ODYSEE_CHANNEL = '@cineupinho:8';
 
 // Default configurations
 const DEFAULTS = {

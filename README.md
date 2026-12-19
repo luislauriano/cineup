@@ -16,7 +16,7 @@
 - Player integrado - carrega o video ou live do Odysee diretamente na pagina da Kick
 - Modo Mini Cam - assista ao Odysee com a Kick em uma janelinha sobreposta ao mesmo tempo
 - Alternancia de visualizacao - botao flutuante para alternar entre Mini Cam e Kick
-- Canais fixos - Kick: kick.com/jeielup | Odysee: odysee.com/@cineupinho:8a742019a0
+- Canais fixos - Kick: kick.com/jeielup | Odysee: odysee.com/@cineupinho:8
 - Preview de status - o popup mostra em tempo real se o canal do Odysee esta ao vivo ou o titulo do ultimo video
 
 ---
@@ -55,7 +55,7 @@ Ao acessar kick.com/<canal>, a extensao:
 
 Clique no icone da extensao na barra do Chrome para abrir o popup:
 
-- Os canais sao fixos no codigo: Kick `jeielup` e Odysee `@cineupinho:8a742019a0`
+- Os canais sao fixos no codigo: Kick `jeielup` e Odysee `@cineupinho:8`
 - **Ativar/Desativar** - toggle para ligar ou desligar a extensao
 
 Apos salvar, a extensao atualiza automaticamente na proxima visita ao canal.
