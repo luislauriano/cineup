@@ -9,7 +9,6 @@ const DEFAULTS = {
 
 // Elements
 const extensionToggle = document.getElementById('extension-toggle');
-const saveButton = document.getElementById('save-button');
 const videoTitleEl = document.getElementById('video-title');
 const videoDateEl = document.getElementById('video-date');
 const statusDot = document.getElementById('status-dot');
@@ -68,23 +67,7 @@ function updateOdyseePreview(channelName) {
   });
 }
 
-// Save Settings
-saveButton.addEventListener('click', () => {
-  const enabled = extensionToggle.checked;
-
-  saveButton.disabled = true;
-  saveButton.querySelector('span').textContent = 'Salvando...';
-
-  chrome.storage.local.set({
-    enabled
-  }, async () => {
-    // Reload Odysee preview
-    await updateOdyseePreview(ODYSEE_CHANNEL);
-    
-    setTimeout(() => {
-      saveButton.disabled = false;
-      saveButton.querySelector('span').textContent = 'Salvar Configurações';
-    }, 800);
-  });
+// Salva automaticamente ao ligar/desligar
+extensionToggle.addEventListener('change', () => {
+  chrome.storage.local.set({ enabled: extensionToggle.checked });
 });
-
