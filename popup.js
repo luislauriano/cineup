@@ -1,15 +1,14 @@
+// Canais fixos (não configuráveis pelo usuário)
+const KICK_CHANNEL = 'jeielup';
+const ODYSEE_CHANNEL = '@cineupinho:8';
+
 // Default configurations
 const DEFAULTS = {
-  kickChannel: 'jeielup',
-  odyseeChannel: '@ojeielup',
   enabled: true
 };
 
 // Elements
-const kickChannelInput = document.getElementById('kick-channel');
-const odyseeChannelInput = document.getElementById('odysee-channel');
 const extensionToggle = document.getElementById('extension-toggle');
-const saveButton = document.getElementById('save-button');
 const videoTitleEl = document.getElementById('video-title');
 const videoDateEl = document.getElementById('video-date');
 const statusDot = document.getElementById('status-dot');
@@ -17,17 +16,13 @@ const statusDot = document.getElementById('status-dot');
 // Initialize popup
 document.addEventListener('DOMContentLoaded', async () => {
   // Load settings
-  chrome.storage.local.get(['kickChannel', 'odyseeChannel', 'enabled'], async (data) => {
-    const kick = data.kickChannel || DEFAULTS.kickChannel;
-    const odysee = (data.odyseeChannel && data.odyseeChannel !== '@jeielup:a') ? data.odyseeChannel : DEFAULTS.odyseeChannel;
+  chrome.storage.local.get(['enabled'], async (data) => {
     const enabled = data.enabled !== undefined ? data.enabled : DEFAULTS.enabled;
 
-    kickChannelInput.value = kick;
-    odyseeChannelInput.value = odysee;
     extensionToggle.checked = enabled;
 
     // Load Odysee preview
-    await updateOdyseePreview(odysee);
+    await updateOdyseePreview(ODYSEE_CHANNEL);
   });
 });
 
@@ -72,37 +67,7 @@ function updateOdyseePreview(channelName) {
   });
 }
 
-// Save Settings
-saveButton.addEventListener('click', () => {
-  const kickChannel = kickChannelInput.value.trim().toLowerCase();
-  const odyseeChannel = odyseeChannelInput.value.trim();
-  const enabled = extensionToggle.checked;
-
-  if (!kickChannel || !odyseeChannel) {
-    alert('Preencha todos os campos!');
-    return;
-  }
-
-  saveButton.disabled = true;
-  saveButton.querySelector('span').textContent = 'Salvando...';
-
-  chrome.storage.local.set({
-    kickChannel,
-    odyseeChannel,
-    enabled
-  }, async () => {
-    // Reload Odysee preview
-    await updateOdyseePreview(odyseeChannel);
-    
-    setTimeout(() => {
-      saveButton.disabled = false;
-      saveButton.querySelector('span').textContent = 'Salvar Configurações';
-    }, 800);
-  });
-});
-
-// Auto fetch on input change (when unfocused)
-odyseeChannelInput.addEventListener('blur', () => {
-  const odyseeChannel = odyseeChannelInput.value.trim();
-  updateOdyseePreview(odyseeChannel);
+// Salva automaticamente ao ligar/desligar
+extensionToggle.addEventListener('change', () => {
+  chrome.storage.local.set({ enabled: extensionToggle.checked });
 });
